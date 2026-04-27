@@ -1,0 +1,2192 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Ministère des Nouvelles Générations Pour Toutes Les
+            Nations</title>
+
+        <!-- Bootstrap 5 CSS -->
+        <link href="css/bootstrap.min.css" rel="stylesheet">
+        <!-- Font Awesome 6 -->
+        <link
+            href="css/font_asome/fontawesome-free-7.2.0-web/css/all.min.css"
+            rel="stylesheet">
+        <!-- Google Fonts - Style inspiré du flyer -->
+        <link
+            href="css/font_googleapis.css"
+            rel="stylesheet">
+
+        <style>
+        /* ============================================
+           VARIABLES & RESET
+           ============================================ */
+        :root {
+            /* Palette inspirée du flyer */
+            --navy: #0a1a3a;
+            --navy-deep: #06112a;
+            --navy-light: #132952;
+            --royal: #1a3a7a;
+            --gold: #d4a017;
+            --gold-light: #f0c75e;
+            --gold-dark: #b8860b;
+            --red: #c62828;
+            --red-light: #e53935;
+            --sky: #4fc3f7;
+            --sky-light: #81d4fa;
+            --white: #ffffff;
+            --off-white: #f5f0e8;
+            --cream: #faf6ed;
+            --gray: #8a9bb5;
+            --gray-light: #b0bec5;
+
+            --gradient-gold: linear-gradient(135deg, var(--gold), var(--gold-light));
+            --gradient-sky: linear-gradient(135deg, var(--royal), var(--sky));
+            --gradient-hero: linear-gradient(160deg, #0a1a3a 0%, #132952 40%, #1a3a7a 70%, #0d47a1 100%);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 24px rgba(0,0,0,0.15);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.2);
+            --shadow-gold: 0 4px 20px rgba(212,160,23,0.3);
+            --radius: 12px;
+            --radius-lg: 20px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Lora', Georgia, serif;
+            color: var(--navy);
+            background: var(--white);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        img { max-width: 100%; height: auto; }
+
+        /* ============================================
+           UTILITY CLASSES
+           ============================================ */
+        .section-padding { padding: 100px 0; }
+
+        .section-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title .gold { color: var(--gold); }
+
+        .section-subtitle {
+            font-family: 'Lora', serif;
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto 3.5rem;
+            font-style: italic;
+        }
+
+        .badge-label {
+            display: inline-block;
+            background: var(--gradient-gold);
+            color: var(--navy-deep);
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 5px 18px;
+            border-radius: 50px;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .btn-gold {
+            background: var(--gradient-gold);
+            border: none;
+            color: var(--navy-deep);
+            padding: 14px 34px;
+            border-radius: 50px;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-gold:hover {
+            color: var(--navy-deep);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .btn-outline-light-custom {
+            border: 2px solid rgba(255,255,255,0.6);
+            color: white;
+            padding: 12px 34px;
+            border-radius: 50px;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            background: transparent;
+            transition: var(--transition);
+        }
+
+        .btn-outline-light-custom:hover {
+            background: white;
+            color: var(--navy);
+            transform: translateY(-3px);
+        }
+
+        .divider-cross {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 2rem;
+        }
+
+        .divider-cross::before,
+        .divider-cross::after {
+            content: '';
+            width: 60px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .divider-cross i {
+            color: var(--gold);
+            font-size: 1rem;
+        }
+
+        /* ============================================
+           NAVBAR
+           ============================================ */
+        .navbar {
+            padding: 14px 0;
+            transition: var(--transition);
+            background: transparent;
+            z-index: 1000;
+        }
+
+        .navbar.scrolled {
+            background: rgba(10,26,58,0.97);
+            backdrop-filter: blur(20px);
+            padding: 8px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .navbar-brand {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white !important;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.3;
+        }
+
+        .navbar-brand .gold { color: var(--gold); }
+
+        .nav-link {
+            color: rgba(255,255,255,0.85) !important;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 0.85rem;
+            padding: 8px 16px !important;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--gold) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%; width: 0; height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+            transform: translateX(-50%);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 60%;
+        }
+
+        .navbar-toggler { border: none; padding: 4px; }
+        .navbar-toggler:focus { box-shadow: none; }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28212, 160, 23, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* ============================================
+           HERO
+           ============================================ */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: var(--gradient-hero);
+            overflow: hidden;
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 80%, rgba(212,160,23,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(79,195,247,0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 0%, rgba(26,58,122,0.5) 0%, transparent 60%);
+        }
+
+        /* Subtle cross pattern overlay */
+        #hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28 0v28H0v4h28v28h4V32h28v-4H32V0h-4z' fill='%23d4a017' fill-opacity='1'/%3E%3C/svg%3E");
+        }
+
+        .hero-content { position: relative; z-index: 2; }
+
+        .hero-ministry-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-ministry-name::before {
+            content: '';
+            width: 40px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .hero-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            line-height: 1.05;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-title .accent {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 5.5rem;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        .hero-theme {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--sky-light);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 0.25rem;
+        }
+
+        .hero-verse {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            color: rgba(255,255,255,0.6);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-date-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            background: rgba(212,160,23,0.15);
+            border: 1px solid rgba(212,160,23,0.3);
+            border-radius: var(--radius);
+            padding: 16px 28px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-date-box .date-number {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .hero-date-box .date-sep {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.4);
+        }
+
+        .hero-date-box .date-details {
+            font-family: 'Montserrat', sans-serif;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .hero-date-box .date-details strong {
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image-col { position: relative; z-index: 2; }
+
+        .hero-image-col img {
+            border-radius: var(--radius-lg);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            border: 3px solid rgba(212,160,23,0.3);
+        }
+
+        .hero-float-card {
+            position: absolute;
+            background: rgba(10,26,58,0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212,160,23,0.25);
+            border-radius: var(--radius);
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: float 3s ease-in-out infinite;
+            color: white;
+        }
+
+        .hero-float-card.card-1 { top: 10%; left: -20px; }
+        .hero-float-card.card-2 { bottom: 15%; right: -10px; animation-delay: 1.5s; }
+
+        .hero-float-card .icon-circle {
+            width: 42px; height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .hero-float-card .icon-circle.gold-bg {
+            background: rgba(212,160,23,0.2);
+            color: var(--gold);
+        }
+
+        .hero-float-card .icon-circle.sky-bg {
+            background: rgba(79,195,247,0.2);
+            color: var(--sky);
+        }
+
+        .hero-float-card h6 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-float-card small {
+            font-family: 'Lora', serif;
+            color: var(--gray-light);
+            font-size: 0.72rem;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* ============================================
+           STATS BAR
+           ============================================ */
+        .stats-bar {
+            background: var(--navy-deep);
+            padding: 40px 0;
+            border-top: 3px solid var(--gold);
+        }
+
+        .stat-item { text-align: center; }
+
+        .stat-number {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .stat-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            color: var(--gray-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        /* ============================================
+           ABOUT
+           ============================================ */
+        #about { background: var(--cream); }
+
+        .about-image-wrapper { position: relative; }
+
+        .about-image-wrapper img {
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .experience-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--gradient-gold);
+            color: var(--navy-deep);
+            width: 120px; height: 120px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-gold);
+        }
+
+        .experience-badge .number {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .experience-badge .text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 2rem;
+        }
+
+        .about-feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .about-feature-item i {
+            color: var(--gold);
+            font-size: 1rem;
+            width: 32px; height: 32px;
+            background: rgba(212,160,23,0.12);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .about-feature-item span {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        /* ============================================
+           SERVICES / ACTIVITÉS
+           ============================================ */
+        #services { background: var(--white); }
+
+        .service-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 36px 28px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(10,26,58,0.06);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 4px;
+            background: var(--gradient-gold);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-icon {
+            width: 70px; height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1);
+        }
+
+        .service-icon.gold { background: rgba(212,160,23,0.12); color: var(--gold-dark); }
+        .service-icon.navy { background: rgba(10,26,58,0.08); color: var(--navy); }
+        .service-icon.red { background: rgba(198,40,40,0.08); color: var(--red); }
+        .service-icon.sky { background: rgba(79,195,247,0.12); color: #0288d1; }
+
+        .service-card h5 {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+        }
+
+        .service-card p {
+            font-family: 'Lora', serif;
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+
+        /* ============================================
+           ÉVÉNEMENT / PROGRAMME
+           ============================================ */
+        #event {
+            background: var(--gradient-hero);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #event::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28 0v28H0v4h28v28h4V32h28v-4H32V0h-4z' fill='%23d4a017' fill-opacity='1'/%3E%3C/svg%3E");
+        }
+
+        #event .section-title { color: white; }
+        #event .section-subtitle { color: rgba(255,255,255,0.6); }
+
+        .schedule-card {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212,160,23,0.2);
+            border-radius: var(--radius-lg);
+            padding: 30px 24px;
+            text-align: center;
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .schedule-card:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--gold);
+            transform: translateY(-6px);
+        }
+
+        .schedule-card .day {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.75rem;
+        }
+
+        .schedule-card .time {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1;
+            margin-bottom: 0.75rem;
+        }
+
+        .schedule-card .desc {
+            font-family: 'Lora', serif;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+            font-style: italic;
+        }
+
+        .schedule-card.highlight {
+            background: rgba(212,160,23,0.15);
+            border-color: var(--gold);
+        }
+
+        .activities-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 2.5rem;
+        }
+
+        .activity-tag {
+            background: rgba(212,160,23,0.15);
+            border: 1px solid rgba(212,160,23,0.3);
+            color: var(--gold-light);
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 8px 20px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* ============================================
+           INTERVENANTS / SPEAKERS
+           ============================================ */
+        #speakers { background: var(--cream); }
+
+        .speaker-card {
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .speaker-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .speaker-photo {
+            width: 160px; height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1.2rem;
+            border: 4px solid var(--gold);
+            box-shadow: var(--shadow-gold);
+            transition: var(--transition);
+        }
+
+        .speaker-card:hover .speaker-photo {
+            box-shadow: 0 8px 30px rgba(212,160,23,0.4);
+        }
+
+        .speaker-photo-placeholder {
+            width: 160px; height: 160px;
+            border-radius: 50%;
+            margin: 0 auto 1.2rem;
+            border: 4px solid var(--gold);
+            background: var(--gradient-hero);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            box-shadow: var(--shadow-gold);
+            transition: var(--transition);
+        }
+
+        .speaker-card:hover .speaker-photo-placeholder {
+            box-shadow: 0 8px 30px rgba(212,160,23,0.4);
+        }
+
+        .speaker-card h5 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .speaker-card .role {
+            font-family: 'Lora', serif;
+            font-size: 0.85rem;
+            color: var(--gold-dark);
+            font-style: italic;
+        }
+
+        .couple-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            border: 2px solid var(--gold);
+            box-shadow: var(--shadow-gold);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .couple-label {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--gold-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .couple-card h4 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .couple-card .phone {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* ============================================
+           TESTIMONIALS / TÉMOIGNAGES
+           ============================================ */
+        #testimonials { background: var(--white); }
+
+        .testimonial-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            height: 100%;
+            border-left: 4px solid var(--gold);
+        }
+
+        .testimonial-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+        }
+
+        .testimonial-card .quote-icon {
+            color: var(--gold);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .testimonial-text {
+            font-family: 'Lora', serif;
+            font-size: 1rem;
+            color: var(--gray);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .testimonial-avatar {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            background: var(--gradient-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy-deep);
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .testimonial-author h6 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+        }
+
+        .testimonial-author small {
+            font-family: 'Lora', serif;
+            color: var(--gray-light);
+            font-size: 0.8rem;
+            font-style: italic;
+        }
+
+        /* ============================================
+           CTA
+           ============================================ */
+        .cta-section {
+            background: var(--gradient-hero);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(212,160,23,0.08), transparent 70%);
+        }
+
+        .cta-section h2 {
+            font-family: 'Oswald', sans-serif;
+            color: white;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+        }
+
+        .cta-section .verse {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--gold-light);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .cta-section p {
+            font-family: 'Lora', serif;
+            color: rgba(255,255,255,0.6);
+            font-size: 1.05rem;
+        }
+
+        /* ============================================
+           CONTACT
+           ============================================ */
+        #contact { background: var(--cream); }
+
+        .contact-info-card {
+            background: var(--navy-deep);
+            border-radius: var(--radius-lg);
+            padding: 48px 36px;
+            color: white;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-info-card::before {
+            content: '';
+            position: absolute;
+            top: -50px; right: -50px;
+            width: 200px; height: 200px;
+            background: radial-gradient(circle, rgba(212,160,23,0.1), transparent 70%);
+            border-radius: 50%;
+        }
+
+        .contact-info-card h4 {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .contact-info-card > p {
+            font-family: 'Lora', serif;
+            color: var(--gray-light);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .contact-info-item {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-info-item .icon-box {
+            width: 48px; height: 48px;
+            background: rgba(212,160,23,0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-info-item h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.75rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .contact-info-item span {
+            font-family: 'Lora', serif;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .contact-socials {
+            display: flex;
+            gap: 12px;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .contact-socials a {
+            width: 42px; height: 42px;
+            border-radius: 10px;
+            background: rgba(212,160,23,0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .contact-socials a:hover {
+            background: var(--gold);
+            color: var(--navy-deep);
+            transform: translateY(-3px);
+        }
+
+        .contact-form-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 48px 36px;
+            box-shadow: var(--shadow-sm);
+            height: 100%;
+        }
+
+        .contact-form-card h4 {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .contact-form-card p {
+            font-family: 'Lora', serif;
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .form-floating > .form-control {
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius);
+            font-family: 'Lora', serif;
+        }
+
+        .form-floating > .form-control:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(212,160,23,0.12);
+        }
+
+        .form-floating > label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        footer {
+            background: var(--navy-deep);
+            padding: 60px 0 0;
+        }
+
+        .footer-brand {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .footer-brand .gold { color: var(--gold); }
+
+        footer p {
+            font-family: 'Lora', serif;
+            color: var(--gray-light);
+            font-size: 0.9rem;
+        }
+
+        .footer-links h6 {
+            font-family: 'Oswald', sans-serif;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+        }
+
+        .footer-links ul { list-style: none; padding: 0; }
+
+        .footer-links li { margin-bottom: 10px; }
+
+        .footer-links a {
+            font-family: 'Lora', serif;
+            color: var(--gray-light);
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+            padding-left: 4px;
+        }
+
+        .footer-bottom {
+            margin-top: 40px;
+            padding: 24px 0;
+            border-top: 1px solid rgba(212,160,23,0.15);
+        }
+
+        .footer-bottom p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+        }
+
+        /* ============================================
+           SCROLL TO TOP
+           ============================================ */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px; right: 30px;
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            background: var(--gradient-gold);
+            color: var(--navy-deep);
+            border: none;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0; visibility: hidden;
+            transform: translateY(20px);
+            transition: var(--transition);
+            box-shadow: var(--shadow-gold);
+            z-index: 999;
+        }
+
+        .scroll-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+        .scroll-top:hover { transform: translateY(-4px); }
+
+        /* ============================================
+           REVEAL ANIMATION
+           ============================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 991px) {
+            .hero-title { font-size: 3rem; }
+            .hero-title .accent { font-size: 3.8rem; }
+            .section-title { font-size: 2.2rem; }
+            .hero-image-col { margin-top: 3rem; }
+            .hero-float-card.card-1 { left: 10px; }
+            .hero-float-card.card-2 { right: 10px; }
+
+            .navbar-collapse {
+                background: var(--navy-deep);
+                padding: 20px;
+                border-radius: var(--radius);
+                margin-top: 10px;
+                border: 1px solid rgba(212,160,23,0.2);
+            }
+        }
+
+        @media (max-width: 767px) {
+            .hero-title { font-size: 2.4rem; }
+            .hero-title .accent { font-size: 3rem; }
+            .section-padding { padding: 60px 0; }
+            .section-title { font-size: 1.8rem; }
+            .hero-float-card { display: none; }
+            .about-features { grid-template-columns: 1fr; }
+
+            .experience-badge {
+                width: 90px; height: 90px;
+                bottom: -10px; right: -10px;
+            }
+
+            .experience-badge .number { font-size: 1.6rem; }
+
+            .couple-card { padding: 24px; }
+
+            .contact-info-card,
+            .contact-form-card { padding: 32px 24px; }
+
+            .cta-section h2 { font-size: 1.8rem; }
+        }
+    </style>
+    </head>
+    <body>
+
+        <!-- ==================== NAVBAR ==================== -->
+        <nav class="navbar navbar-expand-lg fixed-top">
+            <div class="container">
+                <a class="navbar-brand" href="#hero">
+                    Ministère <span class="gold">des Nouvelles
+                        Générations</span><br>
+                    <small
+                        style="font-size:0.65rem; letter-spacing:2px; opacity:0.7;">Pour
+                        Toutes Les Nations</small>
+                </a>
+                <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end"
+                    id="navbarNav">
+                    <ul class="navbar-nav align-items-lg-center gap-1">
+                        <li class="nav-item"><a class="nav-link active"
+                                href="#hero">Accueil</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#about">À
+                                propos</a></li>
+                        <li class="nav-item"><a class="nav-link"
+                                href="#services">Activités</a></li>
+                        <li class="nav-item"><a class="nav-link"
+                                href="#event">Programme</a></li>
+                        <li class="nav-item"><a class="nav-link"
+                                href="#speakers">Intervenants</a></li>
+                        <li class="nav-item"><a class="nav-link"
+                                href="#testimonials">Témoignages</a></li>
+                        <li class="nav-item ms-lg-2">
+                            <a class="btn btn-gold btn-sm px-4 py-2"
+                                href="#contact">Contact</a>
+                        </li>
+                    </ ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ==================== HERO ==================== -->
+        <section id="hero">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-7 hero-content">
+                        <div class="hero-ministry-name">
+                            Ministère des Nouvelles Générations Pour Toutes Les
+                            Nations
+                        </div>
+                        <h1 class="hero-title">
+                            La Grande
+                            <span class="accent">Traversée</span>
+                        </h1>
+                        <div class="hero-theme">Thaumazo 2025</div>
+                        <p class="hero-verse">« Les foules furent dans
+                            l'admiration » — Matthieu 9:33</p>
+
+                        <div class="hero-date-box">
+                            <div class="date-number">27</div>
+                            <div class="date-sep">—</div>
+                            <div class="date-number">31</div>
+                            <div class="date-details">
+                                <strong>Décembre 2025</strong><br>
+                                Chapelle Bethesda, Kribi
+                            </div>
+                        </div>
+
+                        <div class="hero-buttons">
+                            <a href="#event" class="btn btn-gold">
+                                <i class="fas fa-calendar-alt me-2"></i>Voir le
+                                programme
+                            </a>
+                            <a href="#contact"
+                                class="btn btn-outline-light-custom">
+                                <i class="fas fa-map-marker-alt me-2"></i>Nous
+                                rejoindre
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 hero-image-col">
+                        <img src="traverse.jpeg"
+                            alt="La Grande Traversée - Flyer" class="w-100">
+                        <div class="hero-float-card card-1">
+                            <div class="icon-circle gold-bg"><i
+                                    class="fas fa-pray"></i></div>
+                            <div>
+                                <h6>Guérison & Délivrance</h6>
+                                <small>Par la puissance de Dieu</small>
+                            </div>
+                        </div>
+                        <div class="hero-float-card card-2">
+                            <div class="icon-circle sky-bg"><i
+                                    class="fas fa-dove"></i></div>
+                            <div>
+                                <h6>Onction & Parole</h6>
+                                <small>Nuit de la Traversée</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STATS ==================== -->
+        <section class="stats-bar">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-6 col-md-3">
+                        <div class="stat-item">
+                            <div class="stat-number" data-target="5">0</div>
+                            <div class="stat-label">Jours de croisade</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-item">
+                            <div class="stat-number" data-target="9">0</div>
+                            <div class="stat-label">Intervenants</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-item">
+                            <div class="stat-number" data-target="1000">0</div>
+                            <div class="stat-label">Fidèles attendus</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-item">
+                            <div class="stat-number" data-target="1">0</div>
+                            <div class="stat-label">Seul Dieu suffit</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ABOUT ==================== -->
+        <section id="about" class="section-padding">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6 reveal">
+                        <div class="about-image-wrapper">
+                            <!-- <img src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=600&h=450&fit=crop" alt="Église en prière"> -->
+                            <img src="css/télécharger.jpg"
+                                alt="Église en prière">
+                            <div class="experience-badge">
+                                <div class="number">✝</div>
+                                <div class="text">Foi & Amour</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 reveal">
+                        <span class="badge-label">À propos</span>
+                        <h2 class="section-title">Notre <span
+                                class="gold">Mission</span></h2>
+                        <p class="text-muted mb-3">
+                            Le <strong>Ministère des Nouvelles Générations Pour
+                                Toutes Les Nations</strong> est un ministère
+                            prophétique
+                            fondé sur la Parole de Dieu, dédié à
+                            l'évangélisation, la guérison, la délivrance et
+                            l'édification du corps de Christ.
+                        </p>
+                        <p class="text-muted">
+                            Sous la direction du couple prophétique
+                            <strong>D'Aquin et Christine Minkath</strong>,
+                            notre mission est de toucher les nations par la
+                            puissance du Saint-Esprit, en formant
+                            une nouvelle génération de croyants ardents et
+                            engagés.
+                        </p>
+                        <div class="about-features">
+                            <div class="about-feature-item">
+                                <i class="fas fa-cross"></i>
+                                <span>Prédication de la Parole</span>
+                            </div>
+                            <div class="about-feature-item">
+                                <i class="fas fa-hand-holding-heart"></i>
+                                <span>Guérison & Délivrance</span>
+                            </div>
+                            <div class="about-feature-item">
+                                <i class="fas fa-users"></i>
+                                <span>Communauté de foi</span>
+                            </div>
+                            <div class="about-feature-item">
+                                <i class="fas fa-globe-africa"></i>
+                                <span>Vision pour les Nations</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SERVICES / ACTIVITÉS ==================== -->
+        <section id="services" class="section-padding">
+            <div class="container">
+                <div class="text-center reveal">
+                    <span
+                        class="badge-label">Activités</span>
+                    <h2 class="section-title">Nos <span
+                            class="gold">Ministères</span></h2>
+                    <p class="section-subtitle">
+                        Des moments de grâce et de puissance
+                        pour édifier, restaurer et
+                        transformer les vies.
+                    </p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3 reveal">
+                        <div class="service-card">
+                            <div
+                                class="service-icon gold"><i
+                                    class="fas fa-book-bible"></i></div>
+                            <h5>Parole de Dieu</h5>
+                            <p>Enseignements puissants et
+                                prophétiques tirés des
+                                Écritures Saintes.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 reveal">
+                        <div class="service-card">
+                            <div
+                                class="service-icon navy"><i
+                                    class="fas fa-hand-sparkles"></i></div>
+                            <h5>Guérison Divine</h5>
+                            <p>Par la foi et la prière, Dieu
+                                accomplit des miracles et
+                                des guérisons.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 reveal">
+                        <div class="service-card">
+                            <div class="service-icon red"><i
+                                    class="fas fa-fire"></i></div>
+                            <h5>Délivrance</h5>
+                            <p>Libération des chaînes
+                                spirituelles par la
+                                puissance du nom de
+                                Jésus.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 reveal">
+                        <div class="service-card">
+                            <div class="service-icon sky"><i
+                                    class="fas fa-water"></i></div>
+                            <h5>Lavement des Pieds</h5>
+                            <p>Acte d'humilité et de service
+                                suivant l'exemple de notre
+                                Seigneur.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 reveal">
+                        <div class="service-card">
+                            <div
+                                class="service-icon gold"><i
+                                    class="fas fa-oil-can"></i></div>
+                            <h5>Onction</h5>
+                            <p>L'onction du Saint-Esprit
+                                pour la guérison, la
+                                consécration et l'envoi.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 reveal">
+                        <div class="service-card">
+                            <div
+                                class="service-icon navy"><i
+                                    class="fas fa-music"></i></div>
+                            <h5>Louange & Adoration</h5>
+                            <p>Des moments de louange
+                                intense pour entrer dans la
+                                présence de Dieu.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 reveal">
+                        <div class="service-card">
+                            <div class="service-icon red"><i
+                                    class="fas fa-praying-hands"></i></div>
+                            <h5>Intercession</h5>
+                            <p>Prière fervente et
+                                intercession pour les
+                                familles, les nations et
+                                l'Église.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PROGRAMME / EVENT ==================== -->
+        <section id="event" class="section-padding">
+            <div class="container position-relative"
+                style="z-index:2;">
+                <div class="text-center reveal">
+                    <span
+                        class="badge-label">Programme</span>
+                    <h2 class="section-title"
+                        style="color:white;">La Grande <span
+                            class="gold">Traversée</span></h2>
+                    <p class="section-subtitle">
+                        5 jours de croisade du 27 au 31
+                        Décembre 2025 à la Chapelle Bethesda
+                        de Kribi.
+                    </p>
+                </div>
+                <div class="divider-cross">
+                    <i class="fas fa-cross"></i>
+                </div>
+                <div class="row g-4 justify-content-center">
+                    <div class="col-md-6 col-lg-3 reveal">
+                        <div class="schedule-card">
+                            <div class="day">Samedi 27
+                                Déc</div>
+                            <div class="time">17H30</div>
+                            <div class="desc">Ouverture de
+                                la croisade<br>Parole &
+                                Louange</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 reveal">
+                        <div class="schedule-card">
+                            <div class="day">Dimanche 28
+                                Déc</div>
+                            <div class="time">10H00</div>
+                            <div class="desc">Culte
+                                dominical<br>Guérison &
+                                Délivrance</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 reveal">
+                        <div class="schedule-card">
+                            <div class="day">Lundi &
+                                Mardi</div>
+                            <div class="time">17H30</div>
+                            <div class="desc">Soirées de
+                                croisade<br>Lavement des
+                                pieds & Onction</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 reveal">
+                        <div
+                            class="schedule-card highlight">
+                            <div class="day">Mercredi 31
+                                Déc</div>
+                            <div class="time">20H00</div>
+                            <div class="desc"><strong>Nuit
+                                    de la
+                                    Traversée</strong><br>Veillée
+                                de passage d'année</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="activities-list reveal">
+                    <span class="activity-tag"><i
+                            class="fas fa-hand-sparkles me-2"></i>Guérison</span>
+                    <span class="activity-tag"><i
+                            class="fas fa-fire me-2"></i>Délivrance</span>
+                    <span class="activity-tag"><i
+                            class="fas fa-book-bible me-2"></i>Parole</span>
+                    <span class="activity-tag"><i
+                            class="fas fa-water me-2"></i>Lavement
+                        des Pieds</span>
+                    <span class="activity-tag"><i
+                            class="fas fa-oil-can me-2"></i>Onction</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== INTERVENANTS ==================== -->
+        <section id="speakers" class="section-padding">
+            <div class="container">
+                <div class="text-center reveal">
+                    <span
+                        class="badge-label">Intervenants</span>
+                    <h2 class="section-title">Serviteurs de
+                        <span class="gold">Dieu</span></h2>
+                    <p class="section-subtitle">
+                        Des hommes et femmes de Dieu oints
+                        pour cette grande croisade.
+                    </p>
+                </div>
+
+                <!-- Couple Prophétique -->
+                <div class="couple-card reveal">
+                     <div class="speaker-card">
+                            <div
+                                class="speaker-photo-placeholder">EN</div>
+                        </div>
+
+                    <div class="couple-label">Couple
+                        Prophétique</div>
+                    <h4>D'Aquin & Christine <span
+                            style="color:var(--gold);">Minkath</span></h4>
+                    <p class="phone">
+                        <i class="fas fa-phone me-1"></i>
+                        698 325 106 &nbsp;|&nbsp;
+                        <i class="fas fa-phone me-1"></i>
+                        670 741 632
+                    </p>
+                </div>
+
+                <!-- Speakers grid -->
+                <div class="row g-4 justify-content-center">
+                    <div
+                        class="col-6 col-md-4 col-lg-3 reveal">
+                        <div class="speaker-card">
+                            <div
+                                class="speaker-photo-placeholder">EN</div>
+                            <h5>Rev. Emmanuel Noël
+                                Divae</h5>
+                            <div class="role">Révérend</div>
+                        </div>
+                    </div>
+                    <div
+                        class="col-6 col-md-4 col-lg-3 reveal">
+                        <div class="speaker-card">
+                            <div
+                                class="speaker-photo-placeholder">AA</div>
+                            <h5>Rev. Abel Adjomo</h5>
+                            <div class="role">Révérend</div>
+                        </div>
+                    </div>
+                    <div
+                        class="col-6 col-md-4 col-lg-3 reveal">
+                        <div class="speaker-card">
+                            <div
+                                class="speaker-photo-placeholder">LM</div>
+                            <h5>Rev. Liliane Mvele</h5>
+                            <div
+                                class="role">Révérende</div>
+                        </div>
+                    </div>
+                    <div
+                        class="col-6 col-md-4 col-lg-3 reveal">
+                        <div class="speaker-card">
+                            <div
+                                class="speaker-photo-placeholder">CE</div>
+                            <h5>Rev. Cédric Elenda</h5>
+                            <div class="role">Révérend</div>
+                        </div>
+                    </div>
+                    <div
+                        class="col-6 col-md-4 col-lg-3 reveal">
+                        <div class="speaker-card">
+                            <div
+                                class="speaker-photo-placeholder">FM</div>
+                            <h5>Pst. Fride Mony</h5>
+                            <div class="role">Pasteur</div>
+                        </div>
+                    </div>
+                    <div
+                        class="col-6 col-md-4 col-lg-3 reveal">
+                        <div class="speaker-card">
+                            <div
+                                class="speaker-photo-placeholder">FN</div>
+                            <h5>Rev. Frieda Ngo Bayiha</h5>
+                            <div
+                                class="role">Révérende</div>
+                        </div>
+                    </div>
+                    <div
+                        class="col-6 col-md-4 col-lg-3 reveal">
+                        <div class="speaker-card">
+                            <div
+                                class="speaker-photo-placeholder">BM</div>
+                            <h5>Pst. Bernadette Mbassi</h5>
+                            <div class="role">Pasteure</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TESTIMONIALS ==================== -->
+        <section id="testimonials" class="section-padding">
+            <div class="container">
+                <div class="text-center reveal">
+                    <span
+                        class="badge-label">Témoignages</span>
+                    <h2 class="section-title">Ce que Dieu
+                        <span class="gold">Fait</span></h2>
+                    <p class="section-subtitle">
+                        Des vies transformées par la grâce
+                        et la puissance du Seigneur au sein
+                        de notre ministère.
+                    </p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4 reveal">
+                        <div class="testimonial-card">
+                            <div class="quote-icon"><i
+                                    class="fas fa-quote-left"></i></div>
+                            <p class="testimonial-text">
+                                « J'étais malade depuis 3
+                                ans. Lors d'une soirée de
+                                croisade, après la prière
+                                du couple prophétique, j'ai
+                                été complètement guérie.
+                                Gloire à Dieu ! »
+                            </p>
+                            <div class="testimonial-author">
+                                <div
+                                    class="testimonial-avatar">ME</div>
+                                <div>
+                                    <h6>Marie E.</h6>
+                                    <small>Fidèle depuis
+                                        2021</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 reveal">
+                        <div class="testimonial-card">
+                            <div class="quote-icon"><i
+                                    class="fas fa-quote-left"></i></div>
+                            <p class="testimonial-text">
+                                « Ma vie a été transformée
+                                lors de La Grande Traversée.
+                                J'ai retrouvé la paix,
+                                la joie et une direction
+                                claire pour mon avenir. Dieu
+                                est fidèle ! »
+                            </p>
+                            <div class="testimonial-author">
+                                <div
+                                    class="testimonial-avatar">JN</div>
+                                <div>
+                                    <h6>Jean-Paul N.</h6>
+                                    <small>Membre
+                                        actif</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 reveal">
+                        <div class="testimonial-card">
+                            <div class="quote-icon"><i
+                                    class="fas fa-quote-left"></i></div>
+                            <p class="testimonial-text">
+                                « L'onction qui coule dans
+                                ce ministère est puissante.
+                                Mon foyer a été restauré
+                                et mes enfants servent
+                                maintenant le Seigneur avec
+                                joie. »
+                            </p>
+                            <div class="testimonial-author">
+                                <div
+                                    class="testimonial-avatar">PA</div>
+                                <div>
+                                    <h6>Pauline A.</h6>
+                                    <small>Fidèle depuis
+                                        2019</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CTA ==================== -->
+        <section class="cta-section">
+            <div class="container position-relative"
+                style="z-index:2;">
+                <div class="reveal">
+                    <div class="verse">« Les foules furent
+                        dans l'admiration et disaient
+                        :<br>Jamais rien de pareil n'a été
+                        vu en Israël. »</div>
+                    <p class="mb-2"
+                        style="font-size:0.9rem; color: rgba(255,255,255,0.4);">—
+                        Matthieu 9:33</p>
+                    <h2 class="my-4">Venez vivre la <span
+                            style="color:var(--gold);">Grande
+                            Traversée</span></h2>
+                    <p class="mb-4">Du 27 au 31 Décembre
+                        2025 — Chapelle Bethesda, Kribi</p>
+                    <a href="#contact"
+                        class="btn btn-gold btn-lg">
+                        <i
+                            class="fas fa-map-marker-alt me-2"></i>Comment
+                        venir
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONTACT ==================== -->
+        <section id="contact" class="section-padding">
+            <div class="container">
+                <div class="text-center reveal">
+                    <span class="badge-label">Contact</span>
+                    <h2 class="section-title">Nous <span
+                            class="gold">Rejoindre</span></h2>
+                    <p class="section-subtitle">
+                        Pour toute information
+                        complémentaire, n'hésitez pas à nous
+                        contacter.
+                    </p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-lg-5 reveal">
+                        <div class="contact-info-card">
+                            <h4>Informations</h4>
+                            <p>Retrouvez-nous à la Chapelle
+                                Bethesda pour vivre ensemble
+                                des moments de grâce.</p>
+                            <div class="contact-info-item">
+                                <div class="icon-box"><i
+                                        class="fas fa-church"></i></div>
+                                <div>
+                                    <h6>Lieu</h6>
+                                    <span>Chapelle
+                                        Bethesda<br>Face
+                                        Forage du Lycée
+                                        Technique<br>Bilingue
+                                        de Kribi</span>
+                                </div>
+                            </div>
+                            <div class="contact-info-item">
+                                <div class="icon-box"><i
+                                        class="fas fa-phone"></i></div>
+                                <div>
+                                    <h6>Téléphone</h6>
+                                    <span>698 325 106<br>670
+                                        741 632</span>
+                                </div>
+                            </div>
+                            <div class="contact-info-item">
+                                <div class="icon-box"><i
+                                        class="fas fa-calendar"></i></div>
+                                <div>
+                                    <h6>Dates</h6>
+                                    <span>27 - 31 Décembre
+                                        2025</span>
+                                </div>
+                            </div>
+                            <div class="contact-info-item">
+                                <div class="icon-box"><i
+                                        class="fas fa-clock"></i></div>
+                                <div>
+                                    <h6>Horaires</h6>
+                                    <span>Sam, Lun, Mar :
+                                        17h30<br>Dimanche :
+                                        10h00<br>Mercredi
+                                        (Nuit) :
+                                        20h00</span>
+                                </div>
+                            </div>
+                            <div class="contact-socials">
+                                <a href="#"><i
+                                        class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i
+                                        class="fab fa-whatsapp"></i></a>
+                                <a href="#"><i
+                                        class="fab fa-youtube"></i></a>
+                                <a href="#"><i
+                                        class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-7 reveal">
+                        <div class="contact-form-card">
+                            <h4>Envoyez-nous un message</h4>
+                            <p>Besoin d'informations ou de
+                                prière ? Écrivez-nous, nous
+                                vous répondrons
+                                rapidement.</p>
+                            <form id="contact-form">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div
+                                            class="form-floating">
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                id="firstName"
+                                                placeholder="Prénom"
+                                                required>
+                                            <label
+                                                for="firstName">Prénom</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div
+                                            class="form-floating">
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                id="lastName"
+                                                placeholder="Nom"
+                                                required>
+                                            <label
+                                                for="lastName">Nom</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div
+                                            class="form-floating">
+                                            <input
+                                                type="email"
+                                                class="form-control"
+                                                id="email"
+                                                placeholder="Email"
+                                                required>
+                                            <label
+                                                for="email">Email</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div
+                                            class="form-floating">
+                                            <input
+                                                type="tel"
+                                                class="form-control"
+                                                id="phone"
+                                                placeholder="Téléphone">
+                                            <label
+                                                for="phone">Téléphone</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div
+                                            class="form-floating">
+                                            <select
+                                                class="form-select form-control"
+                                                id="subject"
+                                                required>
+                                                <option
+                                                    value
+                                                    disabled
+                                                    selected>Choisir</option>
+                                                <option
+                                                    value="info">Informations
+                                                    sur
+                                                    l'événement</option>
+                                                <option
+                                                    value="prayer">Demande
+                                                    de
+                                                    prière</option>
+                                                <option
+                                                    value="transport">Transport
+                                                    /
+                                                    Hébergement</option>
+                                                <option
+                                                    value="volunteer">Bénévolat</option>
+                                                <option
+                                                    value="other">Autre</option>
+                                            </select>
+                                            <label
+                                                for="subject">Sujet</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div
+                                            class="form-floating">
+                                            <textarea
+                                                class="form-control"
+                                                id="message"
+                                                placeholder="Votre message"
+                                                style="height: 130px"
+                                                required></textarea>
+                                            <label
+                                                for="message">Votre
+                                                message</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <button
+                                            type="submit"
+                                            class="btn btn-gold w-100 py-3">
+                                            <i
+                                                class="fas fa-paper-plane me-2"></i>Envoyer
+                                            le message
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                            <div id="form-success"
+                                class="text-center mt-3"
+                                style="display:none;">
+                                <div class="p-3 rounded-3"
+                                    style="background:rgba(212,160,23,0.1); color:var(--gold-dark);">
+                                    <i
+                                        class="fas fa-check-circle me-2"></i>Merci
+                                    ! Votre message a été
+                                    envoyé. Que Dieu vous
+                                    bénisse !
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FOOTER ==================== -->
+        <footer>
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-lg-4">
+                        <div class="footer-brand">
+                            Ministère <span class="gold">des
+                                Nouvelles Générations</span>
+                        </div>
+                        <p class="mt-2">
+                            Pour Toutes Les Nations — Un
+                            ministère prophétique dédié à la
+                            transformation
+                            des vies par la puissance de
+                            l'Évangile de Jésus-Christ.
+                        </p>
+                    </div>
+                    <div
+                        class="col-6 col-lg-2 footer-links">
+                        <h6>Navigation</h6>
+                        <ul>
+                            <li><a
+                                    href="#hero">Accueil</a></li>
+                            <li><a href="#about">À
+                                    propos</a></li>
+                            <li><a
+                                    href="#services">Activités</a></li>
+                            <li><a
+                                    href="#event">Programme</a></li>
+                            <li><a
+                                    href="#speakers">Intervenants</a></li>
+                        </ul>
+                    </div>
+                    <div
+                        class="col-6 col-lg-2 footer-links">
+                        <h6>Événement</h6>
+                        <ul>
+                            <li><a
+                                    href="#event">Horaires</a></li>
+                            <li><a href="#contact">Lieu &
+                                    accès</a></li>
+                            <li><a
+                                    href="#contact">Hébergement</a></li>
+                            <li><a
+                                    href="#testimonials">Témoignages</a></li>
+                            <li><a
+                                    href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-4 footer-links">
+                        <h6>Verset du jour</h6>
+                        <p
+                            style="font-style:italic; color: rgba(255,255,255,0.5);">
+                            « Les foules furent dans
+                            l'admiration et disaient :
+                            Jamais rien de pareil n'a été vu
+                            en Israël. »
+                        </p>
+                        <p
+                            style="color: var(--gold); font-family: 'Oswald', sans-serif; font-size: 0.85rem; letter-spacing: 1px;">
+                            — MATTHIEU 9:33
+                        </p>
+                    </div>
+                </div>
+                <div class="footer-bottom text-center">
+                    <p>© 2025 Ministère des Nouvelles
+                        Générations Pour Toutes Les Nations
+                        — Organisé à Kribi &nbsp;
+                        <i class="fas fa-cross"
+                            style="color:var(--gold); font-size:0.7rem;"></i>
+                    </p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- ==================== SCROLL TOP ==================== -->
+        <button class="scroll-top" id="scrollTop"
+            onclick="window.scrollTo({top:0})">
+            <i class="fas fa-chevron-up"></i>
+        </button>
+
+        <!-- ==================== SCRIPTS ==================== -->
+        <script
+            src="css/bootstrap_js_+/bootstrap.bundle.min.js"></script>
+
+        <script>
+        // ========== Navbar Scroll ==========
+        const navbar = document.querySelector('.navbar');
+        const scrollTopBtn = document.getElementById('scrollTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+                scrollTopBtn.classList.add('visible');
+            } else {
+                navbar.classList.remove('scrolled');
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        // ========== Active Nav ==========
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+
+        function updateActiveNav() {
+            const scrollY = window.scrollY + 100;
+            sections.forEach(section => {
+                const top = section.offsetTop;
+                const height = section.offsetHeight;
+                const id = section.getAttribute('id');
+                if (scrollY >= top && scrollY < top + height) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${id}`) link.classList.add('active');
+                    });
+                }
+            });
+        }
+        window.addEventListener('scroll', updateActiveNav);
+
+        // ========== Close Mobile Menu ==========
+        document.querySelectorAll('.navbar-nav .nav-link, .navbar-nav .btn').forEach(link => {
+            link.addEventListener('click', () => {
+                const navCollapse = document.getElementById('navbarNav');
+                if (navCollapse.classList.contains('show')) {
+                    bootstrap.Collapse.getInstance(navCollapse).hide();
+                }
+            });
+        });
+
+        // ========== Stats Counter ==========
+        function animateCounters() {
+            document.querySelectorAll('.stat-number').forEach(counter => {
+                const target = +counter.dataset.target;
+                const duration = 2000;
+                const inc = target / (duration / 16);
+                let current = 0;
+
+                function update() {
+                    current += inc;
+                    if (current < target) {
+                        counter.textContent = Math.floor(current) + (target > 1 ? '+' : '');
+                        requestAnimationFrame(update);
+                    } else {
+                        counter.textContent = target + (target > 1 ? '+' : '');
+                    }
+                }
+
+                const obs = new IntersectionObserver((entries) => {
+                    if (entries[0].isIntersecting) { update(); obs.disconnect(); }
+                }, { threshold: 0.5 });
+                obs.observe(counter);
+            });
+        }
+        animateCounters();
+
+        // ========== Scroll Reveal ==========
+        document.querySelectorAll('.reveal').forEach((el, i) => {
+            const obs = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting) {
+                    setTimeout(() => el.classList.add('visible'), (i % 4) * 100);
+                    obs.disconnect();
+                }
+            }, { threshold: 0.12 });
+            obs.observe(el);
+        });
+
+        // ========== Contact Form ==========
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            this.style.display = 'none';
+            document.getElementById('form-success').style.display = 'block';
+            setTimeout(() => {
+                this.style.display = 'block';
+                document.getElementById('form-success').style.display = 'none';
+                this.reset();
+            }, 4000);
+        });
+
+        // ========== Smooth Scroll ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+
+    </body>
+</html>
